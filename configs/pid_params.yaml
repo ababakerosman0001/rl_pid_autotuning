@@ -1,0 +1,40 @@
+pid:
+  initial_gains:
+    kp: 1.0
+    ki: 0.1
+    kd: 0.05
+
+  bounds:
+    kp_min: 0.1
+    kp_max: 100.0
+    ki_min: 0.0
+    ki_max: 50.0
+    kd_min: 0.0
+    kd_max: 20.0
+
+  anti_windup:
+    enabled: true
+    u_max: 10.0
+
+  derivative_filter:
+    enabled: true
+    N: 10.0
+
+  sample_time: 0.01
+
+  rate_limits:
+    delta_kp_max: 5.0
+    delta_ki_max: 2.0
+    delta_kd_max: 1.0
+
+ziegler_nichols_reference:
+  kp: 2.5
+  ki: 0.8
+  kd: 0.3
+  note: "Baseline values computed via relay feedback experiment on nominal plant"
+
+plant_nominal:
+  K: 1.0
+  tau: 1.0
+  zeta: 0.7
+  dead_time: 0.0
